@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack - Browser Fitness Tracker</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 bg-slate-900 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-4 relative flex items-center justify-end">
+      <h1 class="absolute left-1/2 -translate-x-1/2 text-3xl md:text-4xl font-bold text-cyan-300 tracking-wide">
+        FitTrack
+      </h1>
+      <nav class="text-sm flex gap-3 md:gap-5 text-slate-300">
+        <a href="#how-it-works" class="hover:text-cyan-300">How It Works</a>
+        <a href="#app" class="hover:text-cyan-300">Live App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8 space-y-12">
+    <section class="rounded-xl border border-slate-800 bg-slate-900 p-6 md:p-8">
+      <p class="text-cyan-300 uppercase tracking-wider text-xs">Fitness Tracker - Made Simple</p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-bold">
+        Track workouts, BMI, progress, and rest time in one place.
+      </h2>
+      <p class="mt-4 text-slate-300 max-w-3xl">
+        No login required. This app stores data in Local Storage, so your workout logs stay in your browser.
+      </p>
+
+      <div class="mt-6 flex justify-center">
+        <img
+          src="assets/cat-workout.png"
+          alt="Funny cat lifting weights"
+          class="w-40 md:w-52 rounded-xl border border-slate-700 shadow-lg"
+        />
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <span class="px-3 py-1 rounded border border-slate-700 text-slate-200 text-sm">HTML</span>
+        <span class="px-3 py-1 rounded border border-slate-700 text-slate-200 text-sm">Tailwind CSS</span>
+        <span class="px-3 py-1 rounded border border-slate-700 text-slate-200 text-sm">JavaScript</span>
+        <span class="px-3 py-1 rounded border border-slate-700 text-slate-200 text-sm">Local Storage</span>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+      <h3 class="text-lg font-semibold text-cyan-300">How It Works</h3>
+      <div class="mt-3 grid md:grid-cols-4 gap-3 text-sm text-slate-300">
+        <p class="rounded-lg border border-slate-800 bg-slate-950 p-3">1. Open FitTrack in your browser.</p>
+        <p class="rounded-lg border border-slate-800 bg-slate-950 p-3">2. Log workouts or calculate BMI.</p>
+        <p class="rounded-lg border border-slate-800 bg-slate-950 p-3">3. Data is saved in Local Storage.</p>
+        <p class="rounded-lg border border-slate-800 bg-slate-950 p-3">4. Track progress with live charts.</p>
+      </div>
+    </section>
+
+    <section id="app" class="space-y-6">
+      <h3 class="text-2xl font-bold">Live App</h3>
+
+      <!-- Fixed: always vertical layout -->
+      <div class="grid grid-cols-1 gap-6">
+        <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+          <h4 class="font-semibold text-cyan-300">Workout Log</h4>
+
+          <form id="workout-form" class="mt-4 grid sm:grid-cols-2 gap-3">
+            <input id="exercise" class="rounded bg-slate-950 border border-slate-700 px-3 py-2" placeholder="Exercise (e.g. Bench Press)" required />
+            <input id="sets" type="number" min="1" class="rounded bg-slate-950 border border-slate-700 px-3 py-2" placeholder="Sets" required />
+            <input id="reps" type="number" min="1" class="rounded bg-slate-950 border border-slate-700 px-3 py-2" placeholder="Reps" required />
+            <input id="weight" type="number" min="0" step="0.5" class="rounded bg-slate-950 border border-slate-700 px-3 py-2" placeholder="Weight (kg)" required />
+            <input id="workout-date" type="date" class="rounded bg-slate-950 border border-slate-700 px-3 py-2 sm:col-span-2" />
+            <button class="sm:col-span-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold py-2 rounded">Save Workout</button>
+          </form>
+
+          <div class="mt-4">
+            <button id="clear-workouts" class="bg-rose-500/80 hover:bg-rose-500 px-3 py-1 rounded text-sm font-medium">
+              Clear Logs
+            </button>
+          </div>
+
+          <ul id="workout-list" class="mt-4 space-y-2 text-sm"></ul>
+        </article>
+
+        <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
+          <div>
+            <h4 class="font-semibold text-cyan-300">BMI</h4>
+            <form id="bmi-form" class="mt-3 grid grid-cols-2 gap-3">
+              <input id="height" type="number" min="50" placeholder="Height (cm)" class="rounded bg-slate-950 border border-slate-700 px-3 py-2" required />
+              <input id="bmi-weight" type="number" min="10" placeholder="Weight (kg)" class="rounded bg-slate-950 border border-slate-700 px-3 py-2" required />
+              <button class="col-span-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold py-2 rounded">Calculate</button>
+            </form>
+            <p id="bmi-output" class="mt-3 text-sm text-slate-300"></p>
+          </div>
+
+          <div>
+            <h4 class="font-semibold text-cyan-300">Rest Timer (Between Sets)</h4>
+            <div class="mt-2 flex gap-2">
+              <input id="timer-seconds" type="number" min="5" value="60" class="rounded bg-slate-950 border border-slate-700 px-3 py-2 w-36" />
+              <button id="start-timer" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-3 rounded">Start</button>
+              <button id="reset-timer" class="bg-slate-700 hover:bg-slate-600 font-semibold px-3 rounded">Reset</button>
+            </div>
+            <p id="timer-display" class="mt-2 text-2xl font-bold leading-none">01:00</p>
+          </div>
+        </article>
+      </div>
+
+      <article class="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+        <h4 class="font-semibold text-cyan-300">Progress</h4>
+        <p class="text-sm text-slate-300 mt-1">Charts are based on total volume: sets × reps × weight.</p>
+
+        <div class="mt-3">
+          <button id="add-demo-data" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-3 py-1.5 rounded text-sm">
+            Load Demo Data
+          </button>
+        </div>
+
+        <div class="mt-4 grid md:grid-cols-2 gap-5">
+          <div>
+            <p class="text-sm mb-2 text-slate-300">Weekly</p>
+            <canvas id="weekly-chart" height="190" class="w-full bg-slate-950 rounded border border-slate-800"></canvas>
+          </div>
+          <div>
+            <p class="text-sm mb-2 text-slate-300">Monthly</p>
+            <canvas id="monthly-chart" height="190" class="w-full bg-slate-950 rounded border border-slate-800"></canvas>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 bg-slate-900/60">
+    <div class="max-w-6xl mx-auto px-4 py-5 text-sm text-slate-400 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <p>© <span id="current-year"></span> FitTrack. All rights reserved.</p>
+      <p>Developed by <span class="text-cyan-300">Md Tasfir Khan</span> · ID: <span class="text-cyan-300">C213116R</span></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

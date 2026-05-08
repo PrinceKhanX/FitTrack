@@ -1,0 +1,9 @@
+/* Keep custom CSS small and easy to explain */
+html,
+body {
+  scroll-behavior: smooth;
+}
+
+canvas {
+  display: block;
+}
